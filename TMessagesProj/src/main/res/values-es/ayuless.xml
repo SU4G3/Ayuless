@@ -361,4 +361,5 @@
     <string name="AyulessReadReceiptSent">Confirmación de lectura enviada</string>
     <string name="AyulessReadReceiptNotSent">Confirmación de lectura no enviada</string>
     <string name="AyulessReadReceiptUnknown">Estado de confirmación de lectura no disponible</string>
+    <string name="AyulessAppIconPixel">Píxel</string>
 </resources>

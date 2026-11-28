@@ -368,4 +368,5 @@
     <string name="AyulessReadReceiptSent">Read receipt sent</string>
     <string name="AyulessReadReceiptNotSent">Read receipt not sent</string>
     <string name="AyulessReadReceiptUnknown">Read receipt status unavailable</string>
+    <string name="AyulessAppIconPixel">Pixel</string>
 </resources>

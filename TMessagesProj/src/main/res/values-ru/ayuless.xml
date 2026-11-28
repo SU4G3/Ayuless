@@ -361,4 +361,5 @@
     <string name="AyulessReadReceiptSent">Отметка прочтения отправлена</string>
     <string name="AyulessReadReceiptNotSent">Отметка прочтения не отправлена</string>
     <string name="AyulessReadReceiptUnknown">Статус прочтения недоступен</string>
+    <string name="AyulessAppIconPixel">Пиксель</string>
 </resources>
