@@ -68,7 +68,7 @@ public class TL_stories {
  public static class TL_stories_incrementStoryViews extends TLObject {public TLRPC.InputPeer peer;}
 }''',
     'org/telegram/tgnet/tl/TL_account.java': '''package org.telegram.tgnet.tl;
-public class TL_account {public static class updateStatus extends org.telegram.tgnet.TLObject {public boolean offline;}}''',
+public class TL_account {public static class reportSimBindDiagnostics extends org.telegram.tgnet.TLObject {} public static class updateStatus extends org.telegram.tgnet.TLObject {public boolean offline;}}''',
     'org/ayuless/ghost/StoryGhostPrompt.java': '''package org.ayuless.ghost;
 public class StoryGhostPrompt {public static boolean sessionActive(int a){return false;}}''',
     'org/ayuless/ghost/DelayedSend.java': '''package org.ayuless.ghost;
@@ -178,6 +178,7 @@ public class GhostPrivacyCheck {
   cm.completion.run(null,null);check(status[0]==GhostReadReceipt.UNKNOWN);
   GhostConfig.setProfile(-1,GhostConfig.KEY_ENABLED,false);check(!GhostReadReceipt.shouldShow(0,message));
   check(!GhostInterceptor.shouldBlock(0,read(43)));
+  check(GhostInterceptor.shouldBlock(0,new TL_account.reportSimBindDiagnostics()));
   System.out.println("Ghost exceptions/receipt privacy: "+assertions+" assertions passed");
  }
 }'''

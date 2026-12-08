@@ -77,6 +77,12 @@ if (ROOT / "TMessagesProj/libs/libgsaverification-client.aar").exists():
     errors.append("Proprietary search verification AAR still exists")
 if (ROOT / "TMessagesProj_AppHuawei").exists():
     errors.append("Unused proprietary Huawei distribution still exists")
+# Runtime DNS/map bootstrap must not silently bypass the system resolver via Google.
+for name in ("tgnet/ConnectionsManager.java", "messenger/AndroidUtilities.java"):
+    path = ROOT / "TMessagesProj/src/main/java/org/telegram" / name
+    code = code_without_comments(path.read_text())
+    if re.search(r'https?://[^"\s]*(?:google\.com|googleapis\.com|gstatic\.com|firebaseio\.com)', code):
+        errors.append(f"{path.relative_to(ROOT)}: automatic Google network endpoint")
 if errors:
     raise SystemExit("\n".join(errors))
 print(f"DeGoogle source audit passed ({len(modules)} configured modules; SDK-only sources excluded).")

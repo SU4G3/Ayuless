@@ -56,6 +56,8 @@ public final class GhostInterceptor {
         if (req == null) {
             return false;
         }
+        // This is telemetry, independent of ghost preferences or explicit actions.
+        if (req instanceof TL_account.reportSimBindDiagnostics) return true;
         if (explicitOnce.remove(req)) return false;
         if (allowedOnce.remove(req)) {
             // Automatic acknowledgements must still be enabled when the request leaves.
