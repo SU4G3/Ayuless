@@ -1322,4 +1322,3 @@ set(WEBRTC_ANDROID_SDK_SOURCES
         voip/webrtc/sdk/android/src/jni/wrapped_native_i420_buffer.cc
         voip/webrtc/sdk/android/src/jni/yuv_helper.cc
 )
-

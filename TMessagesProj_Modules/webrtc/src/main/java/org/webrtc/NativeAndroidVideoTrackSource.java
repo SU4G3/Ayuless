@@ -127,4 +127,3 @@ class NativeAndroidVideoTrackSource {
         VideoFrame.Buffer buffer);
   }
 }
-
