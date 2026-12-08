@@ -15,6 +15,10 @@ set -Eeuo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/common.sh"
+# cc-rs supplies its own archive operation (cq/s). Make-style ARFLAGS=rcD
+# would be prepended as a second operation and parsed as an archive filename.
+# LLVM ar is deterministic by default; common.sh also exports ZERO_AR_DATE=1.
+unset ARFLAGS
 bundle_dir=$(CDPATH= cd -- "$SCRIPT_DIR/../rust-bundle" && pwd)
 jni_dir=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)
 profile=release
