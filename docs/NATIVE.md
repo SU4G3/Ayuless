@@ -1,7 +1,7 @@
-# Native libraries — development branch
+# Native libraries — Ayuless 1.1.0
 
 Telegram base: **13.4.6**, commit `4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7`.
-The published Ayuless 1.0.0 APK uses Telegram 13.2.1; its exact build instructions
+The older Ayuless 1.0.0 APK uses Telegram 13.2.1; its exact build instructions
 remain in the [tagged source](https://github.com/SU4G3/Ayuless/tree/v1.0.0/docs).
 
 The current native build produces 16 static archives per ABI: BoringSSL

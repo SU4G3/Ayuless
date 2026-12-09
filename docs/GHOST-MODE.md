@@ -1,7 +1,6 @@
 # Ghost exceptions and read receipt hints
 
-These additions are for the next release; they are not included in the published
-Ayuless 1.0.0 APK.
+These features ship in Ayuless 1.1.0. They are not included in the older 1.0.0 APK.
 
 ## User exceptions
 
