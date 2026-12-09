@@ -6,11 +6,11 @@ buildscript {
         // Ayuless: no proprietary Huawei build plugin.
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.13.2'
+        classpath 'com.android.tools.build:gradle:9.5.2'
         // Ayuless: removed proprietary Google/Play integration.
         // Ayuless: no proprietary Huawei build plugin.
         // Ayuless: removed proprietary Google/Play integration.
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:2.1.0"
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.10"
     }
 }
 repositories {
@@ -34,24 +34,6 @@ subprojects {
         }
     }
 
-    if (project.projectDir.absolutePath.contains('/TMessagesProj_Modules/media/')) {
-        project.plugins.withId('com.android.library') {
-            project.android {
-                if (namespace == null) {
-                    def manifestFile = file("${project.projectDir}/src/main/AndroidManifest.xml")
-
-                    if (manifestFile.exists()) {
-                        def manifest = new XmlSlurper().parse(manifestFile)
-                        def manifestPackage = manifest.@package.text()
-
-                        if (manifestPackage) {
-                            namespace manifestPackage
-                        }
-                    }
-                }
-            }
-        }
-    }
 }
 // Ayuless: fail resolution if any direct or transitive proprietary SDK returns.
 subprojects {

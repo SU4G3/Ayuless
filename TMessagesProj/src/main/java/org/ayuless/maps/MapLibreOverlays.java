@@ -133,7 +133,7 @@ final class MapLibreOverlays {
                 source.setGeoJson(Point.fromLngLat(value.longitude, value.latitude));
             }
         }
-        @Override public void setRotation(int value) {
+        @Override public void setRotation(float value) {
             rotation = value;
             if (!removed && map.style != null && layer != null) layer.setProperties(iconRotate(rotation));
         }

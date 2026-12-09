@@ -10,9 +10,8 @@ if [[ "${1:-}" == --rebundle ]]; then rebundle=true; shift; fi
 [[ $# == 1 ]] || { echo "Usage: $0 [--rebundle] <generated-assets-directory>" >&2; exit 2; }
 mkdir -p "$1"
 output="$(cd "$1" && pwd)"
-# The app's original renderer bundle uses the webkit transport and is byte-for-byte
-# identical to this package. Preserve that choice while moving generated assets.
-input="$WIDGET/packages/ios/Sources/WidgetSandbox/WidgetJS"
+# Telegram 13.4 uses the Android transport; keep it aligned with the native host.
+input="$WIDGET/packages/android/widget-sandbox/src/main/assets/WidgetJS"
 export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-1}" TZ=UTC LC_ALL=C
 [[ "$SOURCE_DATE_EPOCH" =~ ^[0-9]+$ ]] || { echo 'Invalid SOURCE_DATE_EPOCH' >&2; exit 1; }
 umask 022
@@ -36,7 +35,8 @@ if "$rebundle"; then
     [[ "$(pnpm --version)" == "$expected" ]] || { echo "Pinned pnpm $expected required" >&2; exit 1; }
     # Reuse the source-bootstrapped compiler; the package's legacy compiler
     # would otherwise use the old vendored builtin headers as bootstrap input.
-    (cd "$WIDGET/packages/core" && WIDGET_QJSC="$work/qjsc" pnpm exec tsx scripts/build-native-bundles.ts ios --out "$input")
+    input="$work/rebundled"
+    (cd "$WIDGET/packages/core" && pnpm exec tsx "$ROOT/Tools/native/bundle-widgetjs.mts" "$WIDGET" "$input")
 fi
 for name in renderer sandbox validator; do
     cp "$input/$name-bundle.js" "$output/WidgetSandbox/WidgetJS/"

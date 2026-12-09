@@ -4,7 +4,7 @@
 # Build every static library in TMessagesProj/jni/prebuild/lib/<abi>/ from source.
 #
 # Sources are the git submodules under TMessagesProj/jni (BoringSSL, FFmpeg,
-# libvpx, dav1d, opus, openh264, tdlib, tlottie, wallet-engine, WAMR). Each one
+# libvpx, dav1d, opus, openh264, tdlib, tlottie, wallet-engine and the Rust/widget engines). Each one
 # is pinned to an exact commit by the superproject, and git verifies every
 # object by its hash on checkout, so the inputs are fixed by this repository's
 # history. The actual per-library build logic is upstream's
@@ -26,24 +26,8 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 JNI="$ROOT/TMessagesProj/jni"
 PREBUILD="$JNI/prebuild"
 
-SUBMODULES=(
-    TMessagesProj/jni/third_party/boringssl
-    TMessagesProj/jni/third_party/openh264
-    TMessagesProj/jni/third_party/xiph/opus
-    TMessagesProj/jni/third_party/libvpx
-    TMessagesProj/jni/third_party/dav1d
-    TMessagesProj/jni/third_party/ffmpeg
-    TMessagesProj/jni/tlottie
-    TMessagesProj/jni/wallet-engine
-    TMessagesProj/jni/td
-    TMessagesProj/jni/third_party/wamr
-    TMessagesProj/jni/third_party/simde
-)
-
-# Rust toolchains. wallet-engine pins its own in gram-wallet/rust-toolchain.toml;
-# tlottie defaults to "stable" upstream, pin it here so builds do not drift.
-TLOTTIE_RUST_TOOLCHAIN="${TLOTTIE_RUST_TOOLCHAIN:-1.98.0}"
-export TLOTTIE_RUST_TOOLCHAIN
+# Include all native source pins, including the Rust engines and their nested sources.
+mapfile -t SUBMODULES < <(git -C "$ROOT" config --file .gitmodules --get-regexp '^submodule\..*\.path$' | awk '$2 ~ /^TMessagesProj\/jni\// {print $2}')
 RUST_ANDROID_TARGETS=(aarch64-linux-android armv7-linux-androideabi x86_64-linux-android i686-linux-android)
 
 # Everything that determines the output: submodule commits, build scripts,
@@ -51,11 +35,13 @@ RUST_ANDROID_TARGETS=(aarch64-linux-android armv7-linux-androideabi x86_64-linux
 print_key() {
     (
         cd "$ROOT"
-        git ls-tree HEAD "${SUBMODULES[@]}" TMessagesProj/jni/gram-wallet
+        git ls-tree HEAD TMessagesProj/jni .gitmodules
         find TMessagesProj/jni/prebuild -maxdepth 1 -name '*.sh' -print0 | sort -z | xargs -0 sha256sum
-        find TMessagesProj/jni/prebuild/patches -type f -print0 | sort -z | xargs -0 sha256sum
+        if [[ -d TMessagesProj/jni/prebuild/patches ]]; then
+            find TMessagesProj/jni/prebuild/patches -type f -print0 | sort -z | xargs -0 sha256sum
+        fi
         sha256sum Tools/native/build-prebuilts.sh Tools/native/check-prebuilts.sh Tools/native/rust-env.sh
-        echo "NDK=${NDK_VERSION:-27.2.12479018} TLOTTIE_RUST=$TLOTTIE_RUST_TOOLCHAIN ABIS=${ABIS:-all} API=${API:-21} SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH:-1}"
+        echo "NDK=${NDK_VERSION:-27.2.12479018} RUST_PINS=$(cat "$JNI/rust-bundle/rust-toolchain.toml" "$JNI/twidget/rust/rust-toolchain.toml" "$JNI/gram-wallet/rust-toolchain.toml" | sha256sum | cut -d' ' -f1) ABIS=${ABIS:-all} API=${API:-21} SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH:-1}"
     )
 }
 
@@ -86,6 +72,8 @@ fi
 if "$offline"; then
     echo "==> Checking prepared source submodules"
     submodule_status="$(git -C "$ROOT" submodule status --recursive -- "${SUBMODULES[@]}")"
+    # Upstream explicitly disables JS conformance corpora; they are not build inputs.
+    submodule_status="$(grep -vE '/(tests/)?test262( |$)' <<< "$submodule_status" || true)"
     if grep -qE '^[-+U]' <<< "$submodule_status"; then
         echo "ERROR: offline build requires all native submodules at their pinned commits" >&2
         exit 1
@@ -95,24 +83,19 @@ else
     git -C "$ROOT" submodule update --init --recursive --depth 1 "${SUBMODULES[@]}"
 fi
 
-# Ayuless: use provided distributions without rustup, or select installed pins.
-source "$ROOT/Tools/native/rust-env.sh"
-wallet_toolchain="$(sed -n 's/^channel *= *"\(.*\)"/\1/p' "$JNI/gram-wallet/rust-toolchain.toml")"
-for component in wallet tlottie; do
-    toolchain="$wallet_toolchain"; bindir="${WALLET_RUST_BIN:-}"
-    if [[ "$component" == tlottie ]]; then
-        toolchain="$TLOTTIE_RUST_TOOLCHAIN"; bindir="${TLOTTIE_RUST_BIN:-}"
+# Upstream's two engine bundles and the host bindings use pinned rustup toolchains.
+mapfile -t rust_toolchains < <(sed -n 's/^channel *= *"\(.*\)"/\1/p' "$JNI/rust-bundle/rust-toolchain.toml" "$JNI/twidget/rust/rust-toolchain.toml" "$JNI/gram-wallet/rust-toolchain.toml" | sort -u)
+for toolchain in "${rust_toolchains[@]}"; do
+    if ! rustup run "$toolchain" rustc --version >/dev/null 2>&1; then
+        if "$offline"; then
+            echo "ERROR: provision Rust $toolchain before the offline build" >&2
+            exit 1
+        fi
+        rustup toolchain install "$toolchain" --profile minimal
     fi
-    if (setup_rust_env "$toolchain" "$bindir"); then
-        continue
+    if ! "$offline"; then
+        rustup target add --toolchain "$toolchain" "${RUST_ANDROID_TARGETS[@]}"
     fi
-    if "$offline" || [[ -n "$bindir" ]]; then
-        echo "ERROR: provision Rust $toolchain and its Android targets before building" >&2
-        exit 1
-    fi
-    rustup toolchain install "$toolchain" --profile minimal
-    rustup target add --toolchain "$toolchain" "${RUST_ANDROID_TARGETS[@]}"
-    (setup_rust_env "$toolchain" "$bindir")
 done
 
 echo "==> Building prebuilt libraries (this takes a while)"

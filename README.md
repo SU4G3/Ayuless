@@ -117,8 +117,24 @@ Build output: `TMessagesProj_App/build/outputs/apk/afat/release/app.apk`. Local 
 
 [Development and GitHub Actions / Разработка и проверки](docs/DEVELOPMENT.md)
 
+[Ghost exceptions and receipt hints / Исключения призрака и статус прочтения](docs/GHOST-MODE.md) — next release / следующий релиз.
+
 Help translate Ayuless on [Crowdin](https://crowdin.com/project/ayuless). Помочь с переводом Ayuless можно на [Crowdin](https://crowdin.com/project/ayuless).
 
 Thanks to [Telegram](https://github.com/DrKLO/Telegram) for the upstream client, [AyuGram / Radolyn Labs](https://github.com/AyuGram) for feature inspiration, and [exteraless](https://github.com/exteraless) for the name idea. AyuGram-derived implementation code was removed and independently reimplemented from a written specification; earlier Git history still contains that port. [Clean-room notes](docs/CLEANROOM-REMOVED.md).
 
 Ayuless: [GPL-3.0-or-later](LICENSE). Telegram upstream: [GPL-2.0-or-later](LICENSE.GPL-2.0). Solar icons by 480 Design and R4IN80W: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Credits](docs/CREDITS.md) · [Release resource audit](https://github.com/SU4G3/Ayuless/blob/v1.0.0/docs/LICENSE-AUDIT.md).
+
+## Obtainium
+
+[Add Ayuless to Obtainium / Добавить Ayuless в Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%257B%2522id%2522%253A%2522org.ayuless.messenger%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fgithub.com%252FSU4G3%252FAyuless%2522%252C%2522author%2522%253A%2522SU4G3%2522%252C%2522name%2522%253A%2522Ayuless%2522%252C%2522additionalSettings%2522%253A%2522%257B%255C%2522apkFilterRegEx%255C%2522%253A%255C%2522%255EAyuless-v%255B0-9%255D%252B%255C%255C%255C%255C.%255B0-9%255D%252B%255C%255C%255C%255C.%255B0-9%255D%252B%255C%255C%255C%255C.apk%2524%255C%2522%252C%255C%2522includePrereleases%255C%2522%253Afalse%252C%255C%2522noVersionDetection%255C%2522%253Atrue%257D%2522%257D)
+
+EN: Install [Obtainium](https://github.com/ImranR98/Obtainium/releases/latest), then use the link above. The [import configuration](distribution/obtainium.json) tracks stable public GitHub releases and the universal Ayuless APK. Release tags use the Ayuless version while Android currently reports the Telegram base version, so installed-version reconciliation is disabled. After the first installation through Obtainium it tracks subsequent release tags. Android still requires a higher APK version code and the same signing certificate.
+
+RU: Установите [Obtainium](https://github.com/ImranR98/Obtainium/releases/latest) и нажмите ссылку выше. [Конфигурация](distribution/obtainium.json) отслеживает стабильные публичные релизы и универсальный APK. Версия релиза Ayuless отличается от версии базы Telegram внутри APK, поэтому сверка этих строк отключена. После первой установки через Obtainium обновления отслеживаются по тегам релизов. Android по-прежнему проверяет увеличение кода версии и совпадение подписи.
+
+Release integrity / Проверка релиза: `sha256sum -c SHA256SUMS.txt` in the directory containing the APK and the checksum file. Each release records its exact Telegram base commit.
+
+Development branch: Telegram **13.4.6** ([exact source](distribution/telegram-upstream.json)). The published Ayuless 1.0.0 APK still uses Telegram 13.2.1.
+
+[Network and activity audit / Аудит сетевых запросов и активности](docs/PRIVACY-NETWORK.md).

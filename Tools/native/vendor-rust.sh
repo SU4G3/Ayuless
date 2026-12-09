@@ -5,9 +5,9 @@ set -Eeuo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 source "$ROOT/Tools/native/rust-env.sh"
 JNI="$ROOT/TMessagesProj/jni"
-for project in gram-wallet wallet-engine/bindgen/cpp/bindgen tlottie; do
+for project in gram-wallet wallet-engine/bindgen/cpp/bindgen rust-bundle twidget/rust; do
     version=1.96.1; bindir="${WALLET_RUST_BIN:-}"
-    if [[ "$project" == tlottie ]]; then version=1.98.0; bindir="${TLOTTIE_RUST_BIN:-}"; fi
+    if [[ "$project" == rust-bundle || "$project" == twidget/rust ]]; then version=1.99.1; bindir="${ENGINE_RUST_BIN:-}"; fi
     setup_rust_env "$version" "$bindir"
     manifest="$JNI/$project/Cargo.toml"
     # The generator can be a member of wallet-engine's workspace. Locate the
