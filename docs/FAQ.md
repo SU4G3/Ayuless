@@ -8,11 +8,14 @@ Use [GitHub Releases](https://github.com/SU4G3/Ayuless/releases/latest).
 Project announcements: [@ayulessapp](https://t.me/ayulessapp). Ayuless is an
 unofficial Telegram client; “official APK” here means the project's own release.
 
-**Why does Android show 13.2.1 instead of 1.0.0? / Почему версия 13.2.1?**
+**Why does Android show 13.4.6 instead of 1.1.0? / Почему Android показывает 13.4.6, а не 1.1.0?**
 
-Ayuless 1.0.0 is the project release name. Android retains Telegram base
-versionName 13.2.1 and afat versionCode 72919. Future updates must increase the
-Android versionCode as well as use the intended Ayuless release name.
+Ayuless 1.1.0 is the project release name. Android retains Telegram base
+versionName 13.4.6 and afat versionCode 74219. Older Ayuless 1.0.0 used
+13.2.1 / 72919. Future updates must increase Android versionCode too.
+
+1.1.0 — номер релиза Ayuless; 13.4.6 (74219) — версия базы Telegram внутри APK.
+В старом релизе 1.0.0 использовались 13.2.1 и код 72919.
 
 **Can I keep official Telegram installed? / Можно оставить официальный Telegram?**
 
@@ -81,3 +84,29 @@ with the Ayuless release and Android version, device, installation source and
 reproduction steps. Remove private messages, API credentials, login codes,
 sessions and tokens from screenshots/logs. Report security vulnerabilities
 privately through [Security → Report a vulnerability](https://github.com/SU4G3/Ayuless/security/advisories/new).
+
+## Obtainium
+
+**Installed 13.4.6, latest 1.1.0, pseudo-version? / Установлена 13.4.6, последняя 1.1.0, псевдоверсия?**
+
+The [import configuration](../distribution/obtainium.json) deliberately disables
+reconciliation against Android versionName: Ayuless release tags and Telegram
+base versions are different numbering schemes. Obtainium tracks release tags.
+
+If you already installed the **current GitHub release**, open **Ayuless in
+Obtainium → ✓ Mark as updated → Yes, mark as updated**. For 1.1.0 this sets the
+tracked installed version to 1.1.0. The pseudo-version label remains normal.
+This only updates Obtainium's tracking state; it does not reinstall or modify
+Ayuless. Install subsequent updates through Obtainium so it records the new tag.
+If an older release is installed, install the update rather than marking it current.
+
+[Конфигурация импорта](../distribution/obtainium.json) намеренно отключает сверку
+с Android versionName: версии Ayuless и базы Telegram имеют разную нумерацию.
+Obtainium отслеживает теги релизов.
+
+Если уже установлен **текущий релиз из GitHub**, откройте **Ayuless в Obtainium
+→ ✓ «Отметить обновлённым» → «Да, отметить как обновлённое»**. Для 1.1.0
+Obtainium запомнит установленную версию 1.1.0. Надпись «Используется псевдоверсия»
+нормальна. Это меняет только учёт версии в Obtainium: переустановка и удаление
+данных не нужны. Следующие обновления устанавливайте через Obtainium. Если
+установлен старый релиз, установите обновление вместо отметки о его наличии.

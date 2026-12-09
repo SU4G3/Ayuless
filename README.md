@@ -49,7 +49,7 @@
 - Обновление поверх GitHub-версии 1.0.0 сохраняет данные: личный ключ подписи прежний. ID приложения — `org.ayuless.messenger`; устанавливается рядом с официальным Telegram.
 - APK из Actions и старые alpha/test-сборки имеют другую подпись. Перед их удалением экспортируйте локальную базу и вложения. При удалении приложения секретные чаты потеряются. [Подробнее о подписи](docs/RELEASE-SIGNING.md).
 
-В Android версия отображается как **13.4.6 (74219)** — это версия базы Telegram, а не номер релиза Ayuless. Obtainium настроен учитывать это различие. Для первой привязки установите релиз через Obtainium; последующие версии отслеживаются по тегам Ayuless.
+В Android версия отображается как **13.4.6 (74219)** — это версия базы Telegram, а не номер релиза Ayuless. Obtainium настроен учитывать это различие. Если текущий релиз уже установлен вручную, откройте Ayuless в Obtainium и нажмите галочку **«Отметить обновлённым»**. Это привяжет установленную сборку к номеру релиза без переустановки. Надпись «Используется псевдоверсия» нормальна. В дальнейшем устанавливайте обновления через Obtainium; они отслеживаются по тегам Ayuless. [Подробнее](docs/FAQ.md#obtainium).
 
 ### Приватность и ограничения
 
@@ -84,7 +84,7 @@ A free client based on the official Telegram sources. Works without Google Play 
 - Updates over GitHub version 1.0.0 preserve data: the personal signing key is unchanged. Package ID: `org.ayuless.messenger`; it can coexist with official Telegram.
 - Actions artifacts and older alpha/test builds use a different key. Export your local database and attachments before uninstalling them. Uninstalling removes secret chats. [Signing details](docs/RELEASE-SIGNING.md).
 
-Android displays **13.4.6 (74219)**, the Telegram base version rather than the Ayuless release number. The Obtainium configuration accounts for this difference. Install a release through Obtainium to establish tracking; subsequent updates follow Ayuless release tags.
+Android displays **13.4.6 (74219)**, the Telegram base version rather than the Ayuless release number. The Obtainium configuration accounts for this difference. If the current release is already installed manually, open Ayuless in Obtainium and tap the checkmark **“Mark as updated”**. This associates the installed build with its release number without reinstalling. The “Pseudo-version in use” label is expected. Install future updates through Obtainium; they follow Ayuless release tags. [Details](docs/FAQ.md#obtainium).
 
 ### Privacy and limits
 
