@@ -26,6 +26,9 @@ class TelegramBuildAppPlugin : Plugin<Project> {
     private companion object {
         // Last digit of the APK/AAB version code, by the "minApi" flavor.
         val ABI_VERSION_CODES = mapOf("bundleAfat" to 1, "afat" to 9)
+        val SPLIT_ABI_VERSION_CODES = mapOf(
+            "armeabi-v7a" to 1, "arm64-v8a" to 2, "x86" to 3, "x86_64" to 4
+        )
     }
 
     override fun apply(project: Project) {
@@ -34,6 +37,19 @@ class TelegramBuildAppPlugin : Plugin<Project> {
             project.extensions.findByType(ApplicationAndroidComponentsExtension::class.java)
                 ?: error("Apply com.android.application before org.telegram.build-app-plugin")
         val telegramApp = project.extensions.create("telegramApp", TelegramAppExtension::class.java)
+        // F-Droid builds one independent, installable APK per architecture.
+        val selectedAbi = project.providers.gradleProperty("ayulessAbi").orNull
+        require(selectedAbi == null || selectedAbi in SPLIT_ABI_VERSION_CODES) {
+            "Unsupported ayulessAbi: $selectedAbi"
+        }
+        if (selectedAbi != null) {
+            androidComponents.finalizeDsl { android ->
+                android.productFlavors.getByName("afat").ndk.abiFilters.apply {
+                    clear()
+                    add(selectedAbi)
+                }
+            }
+        }
 
         // Only release is built for every flavor; other build types only for afat.
         androidComponents.beforeVariants { variant ->
@@ -45,7 +61,8 @@ class TelegramBuildAppPlugin : Plugin<Project> {
 
         androidComponents.onVariants { variant ->
             val flavor = variant.productFlavors.single { it.first == "minApi" }.second
-            val abiVersionCode = ABI_VERSION_CODES[flavor]
+            val abiVersionCode = (if (flavor == "afat" && selectedAbi != null)
+                SPLIT_ABI_VERSION_CODES[selectedAbi] else ABI_VERSION_CODES[flavor])
                 ?: error("No version code digit for flavor '$flavor' in ${project.path}")
             val baseVersionCode = project.extensions.getByType(ApplicationExtension::class.java)
                 .defaultConfig.versionCode
