@@ -25,6 +25,7 @@ def main():
     parser.add_argument('first', type=Path)
     parser.add_argument('second', type=Path)
     parser.add_argument('--report', type=Path, required=True)
+    parser.add_argument('--abi', choices=['armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'])
     args = parser.parse_args()
     first, second = inventory(args.first), inventory(args.second)
     report = {
@@ -35,9 +36,17 @@ def main():
         'changed_entries': sorted(k for k in first.keys() & second.keys() if first[k] != second[k]),
     }
     report['identical'] = report['first_sha256'] == report['second_sha256']
+    report['native_abis'] = {
+        label: sorted({name.split('/')[1] for name in entries
+                       if name.startswith('lib/') and name.endswith('.so')})
+        for label, entries in [('first', first), ('second', second)]
+    }
+    report['abi_matches'] = args.abi is None or all(
+        abis == [args.abi] for abis in report['native_abis'].values()
+    )
     args.report.write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps(report, indent=2))
-    raise SystemExit(0 if report['identical'] else 1)
+    raise SystemExit(0 if report['identical'] and report['abi_matches'] else 1)
 
 
 if __name__ == '__main__':

@@ -73,7 +73,7 @@ jobs:
           ./gradlew :TMessagesProj_App:assembleAfatRelease -PayulessAbi="$ABIS" -PayulessUnsignedRelease=true -PayulessRebuildWidgetJs=true -PayulessEsbuildBinary=../esbuild --no-build-cache
           cp TMessagesProj_App/build/outputs/apk/afat/release/app.apk ../second.apk
       - name: Compare complete unsigned APKs
-        run: python3 second/Tools/fdroid/compare-apks.py first.apk second.apk --report comparison.json
+        run: python3 second/Tools/fdroid/compare-apks.py first.apk second.apk --abi "$ABIS" --report comparison.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: always()
         with:
