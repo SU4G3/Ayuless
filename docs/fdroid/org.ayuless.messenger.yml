@@ -23,8 +23,8 @@ Repo: https://github.com/SU4G3/Ayuless.git
 
 Builds:
   - versionName: 13.4.6
-    versionCode: 74211
-    commit: 016964431a00c2537f426df928f6dec2e34e7f56
+    versionCode: 74221
+    commit: e0599d2016f4ab5d9acd97d55db15e328500ee32
     timeout: 18000
     subdir: TMessagesProj_App
     submodules: true
@@ -97,8 +97,8 @@ Builds:
       - ayulessEsbuildBinary=build/fdroid/esbuild
 
   - versionName: 13.4.6
-    versionCode: 74212
-    commit: 016964431a00c2537f426df928f6dec2e34e7f56
+    versionCode: 74222
+    commit: e0599d2016f4ab5d9acd97d55db15e328500ee32
     timeout: 18000
     subdir: TMessagesProj_App
     submodules: true
@@ -171,8 +171,8 @@ Builds:
       - ayulessEsbuildBinary=build/fdroid/esbuild
 
   - versionName: 13.4.6
-    versionCode: 74213
-    commit: 016964431a00c2537f426df928f6dec2e34e7f56
+    versionCode: 74223
+    commit: e0599d2016f4ab5d9acd97d55db15e328500ee32
     timeout: 18000
     subdir: TMessagesProj_App
     submodules: true
@@ -245,8 +245,8 @@ Builds:
       - ayulessEsbuildBinary=build/fdroid/esbuild
 
   - versionName: 13.4.6
-    versionCode: 74214
-    commit: 016964431a00c2537f426df928f6dec2e34e7f56
+    versionCode: 74224
+    commit: e0599d2016f4ab5d9acd97d55db15e328500ee32
     timeout: 18000
     subdir: TMessagesProj_App
     submodules: true
@@ -328,4 +328,4 @@ VercodeOperation:
 UpdateCheckData: 
   gradle.properties|APP_VERSION_CODE=(\d+)|.|APP_VERSION_NAME=(.+)
 CurrentVersion: 13.4.6
-CurrentVersionCode: 74214
+CurrentVersionCode: 74224
