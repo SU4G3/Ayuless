@@ -183,6 +183,12 @@ android {
     }
 
     defaultConfig {
+        // Match the application's independent F-Droid architecture build.
+        def selectedAbi = providers.gradleProperty('ayulessAbi').orNull
+        if (selectedAbi != null) {
+            ndk.abiFilters.clear()
+            ndk.abiFilters.add(selectedAbi)
+        }
         // Ayuless: Generate credentials in the library's org.telegram.messenger.BuildConfig.
         buildConfigField "int", "APP_ID", appIdValue.toString()
         buildConfigField "String", "APP_HASH", groovy.json.JsonOutput.toJson(appHash)

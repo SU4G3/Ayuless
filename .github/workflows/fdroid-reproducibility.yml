@@ -1,0 +1,86 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: F-Droid ABI reproducibility
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/fdroid-reproducibility.yml'
+      - 'Tools/fdroid/compare-apks.py'
+permissions:
+  contents: read
+concurrency:
+  group: fdroid-repro-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        abi: [armeabi-v7a, arm64-v8a, x86, x86_64]
+    env:
+      ABIS: ${{ matrix.abi }}
+      SOURCE_DATE_EPOCH: '1'
+      TZ: UTC
+      LC_ALL: C.UTF-8
+    steps:
+      - name: Free runner space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android/sdk/ndk/2* /opt/hostedtoolcache/CodeQL
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          submodules: recursive
+          path: first
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Install build tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends nasm meson ninja-build gperf pkg-config patch
+          npm install --global pnpm@12.10.1
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install 'platforms;android-36' 'build-tools;36.0.0' 'ndk;27.2.12479018' 'cmake;3.22.1'
+      - name: Source-built esbuild
+        run: |
+          git clone --depth 1 --branch v0.28.2 https://github.com/evanw/esbuild.git esbuild-source
+          cd esbuild-source
+          go build -trimpath -buildvcs=false -o ../esbuild ./cmd/esbuild
+      - name: First clean architecture build
+        working-directory: first
+        run: |
+          export ANDROID_SDK_ROOT="$ANDROID_HOME" ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018"
+          cp docs/fdroid/API_KEYS.public API_KEYS
+          Tools/native/build-prebuilts.sh
+          (cd TMessagesProj/jni/twidget/widget-sandbox && pnpm install --frozen-lockfile --ignore-scripts --no-optional --filter @telegram/widget-sandbox...)
+          ./gradlew :TMessagesProj_App:assembleAfatRelease -PayulessAbi="$ABIS" -PayulessUnsignedRelease=true -PayulessRebuildWidgetJs=true -PayulessEsbuildBinary=../esbuild --no-build-cache
+          cp TMessagesProj_App/build/outputs/apk/afat/release/app.apk ../first.apk
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          submodules: recursive
+          path: second
+      - name: Remove first build outputs to fit the runner
+        run: |
+          ./first/gradlew --stop
+          rm -rf first
+      - name: Second clean architecture build at a different path
+        working-directory: second
+        run: |
+          export ANDROID_SDK_ROOT="$ANDROID_HOME" ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018"
+          cp docs/fdroid/API_KEYS.public API_KEYS
+          Tools/native/build-prebuilts.sh
+          (cd TMessagesProj/jni/twidget/widget-sandbox && pnpm install --frozen-lockfile --ignore-scripts --no-optional --filter @telegram/widget-sandbox...)
+          ./gradlew :TMessagesProj_App:assembleAfatRelease -PayulessAbi="$ABIS" -PayulessUnsignedRelease=true -PayulessRebuildWidgetJs=true -PayulessEsbuildBinary=../esbuild --no-build-cache
+          cp TMessagesProj_App/build/outputs/apk/afat/release/app.apk ../second.apk
+      - name: Compare complete unsigned APKs
+        run: python3 second/Tools/fdroid/compare-apks.py first.apk second.apk --abi "$ABIS" --report comparison.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with:
+          name: fdroid-${{ matrix.abi }}
+          path: |
+            first.apk
+            second.apk
+            comparison.json
