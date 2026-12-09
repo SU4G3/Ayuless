@@ -1,7 +1,7 @@
 # Network and activity audit — Telegram 13.4.6
 
 Audited upstream commit: `4a0740dc2a41e53bbb563eee9dafdcf3999bb8d7`.
-These changes are for the development branch, not the published 1.0.0 APK.
+These changes ship in Ayuless 1.1.0; they are not in the older 1.0.0 APK.
 
 ## Activity visible to other users
 

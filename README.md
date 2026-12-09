@@ -1,140 +1,135 @@
 <p align="center">
-  <img src="branding/ayuless-icon-rounded-256.png" width="112" alt="Ayuless Android messenger icon">
+  <img src="branding/ayuless-icon-rounded-256.png" width="112" alt="Ayuless">
 </p>
 
-# Ayuless — Telegram client for Android
+<h1 align="center">Ayuless</h1>
+<p align="center">An unofficial Telegram client for Android. Ghost mode, message history and more control over your chats.<br>Неофициальный Telegram-клиент для Android. Режим призрака, история сообщений и больше контроля над чатами.</p>
 
-**An open-source unofficial Telegram messenger with ghost mode, anti-delete, edit history, message filters and UnifiedPush. No Google Play Services or Firebase.**
+<p align="center">
+  <a href="https://github.com/SU4G3/Ayuless/releases/latest"><img src="https://img.shields.io/github/v/release/SU4G3/Ayuless?label=release" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/Android-6.0%2B-3DDC84" alt="Android 6.0+">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue" alt="GPL-3.0-or-later"></a>
+  <a href="https://github.com/SU4G3/Ayuless/actions/workflows/ci.yml"><img src="https://github.com/SU4G3/Ayuless/actions/workflows/ci.yml/badge.svg" alt="Repository checks"></a>
+</p>
 
-**Неофициальный Telegram-клиент для Android с режимом призрака, сохранением удалённых сообщений, историей правок, фильтрами и UnifiedPush. Без Google Play Services и Firebase.**
+<p align="center"><a href="https://github.com/SU4G3/Ayuless/releases/latest"><b>Download APK / Скачать APK</b></a> · <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%257B%2522id%2522%253A%2522org.ayuless.messenger%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fgithub.com%252FSU4G3%252FAyuless%2522%252C%2522author%2522%253A%2522SU4G3%2522%252C%2522name%2522%253A%2522Ayuless%2522%252C%2522additionalSettings%2522%253A%2522%257B%255C%2522apkFilterRegEx%255C%2522%253A%255C%2522%255EAyuless-v%255B0-9%255D%252B%255C%255C%255C%255C.%255B0-9%255D%252B%255C%255C%255C%255C.%255B0-9%255D%252B%255C%255C%255C%255C.apk%2524%255C%2522%252C%255C%2522includePrereleases%255C%2522%253Afalse%252C%255C%2522noVersionDetection%255C%2522%253Atrue%257D%2522%257D">Obtainium</a> · <a href="https://t.me/ayulessapp">Telegram</a> · <a href="docs/CHANGELOG.md">Changelog</a></p>
 
-[![Latest release](https://img.shields.io/github/v/release/SU4G3/Ayuless?label=release)](https://github.com/SU4G3/Ayuless/releases/latest)
-[![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
-[![Android](https://img.shields.io/badge/Android-6.0%2B-green)](https://github.com/SU4G3/Ayuless/releases/latest)
-[![CI](https://github.com/SU4G3/Ayuless/actions/workflows/ci.yml/badge.svg)](https://github.com/SU4G3/Ayuless/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/SU4G3/Ayuless/actions/workflows/codeql.yml/badge.svg)](https://github.com/SU4G3/Ayuless/actions/workflows/codeql.yml)
-
-**[Download APK / Скачать APK](https://github.com/SU4G3/Ayuless/releases/latest)** · [Telegram](https://t.me/ayulessapp) · [Changelog](docs/CHANGELOG.md) · [FAQ](docs/FAQ.md) · [Report a bug](https://github.com/SU4G3/Ayuless/issues/new?template=bug_report.yml)
-
-[Русский](#русский) · [English](#english)
+[Русский](#русский) · [English](#english) · [FAQ](docs/FAQ.md) · [Roadmap](docs/ROADMAP.md)
 
 ## Screenshots / Скриншоты
 
-<p>
-  <img src="docs/images/settings.jpg" width="180" alt="Ayuless settings / настройки клиента">
-  <img src="docs/images/ghost.jpg" width="180" alt="Ayuless ghost mode controls / режим призрака">
-  <img src="docs/images/retention.jpg" width="180" alt="Ayuless message retention settings / настройки сохранения сообщений">
+<p align="center">
+  <img src="docs/images/settings.jpg" width="180" alt="Ayuless settings">
+  <img src="docs/images/ghost.jpg" width="180" alt="Ghost mode settings">
+  <img src="docs/images/retention.jpg" width="180" alt="Message retention settings">
 </p>
-
-[Customization / Оформление](docs/images/customization.jpg)
 
 ## Русский
 
-Ayuless — бесплатный Telegram-клиент с открытым исходным кодом для Android 6.0 и новее. Основан на официальных исходниках Telegram; идеи некоторых возможностей вдохновлены AyuGram. Ayuless не связан с Telegram, AyuGram или Radolyn Labs.
+**Ayuless 1.1.0** · Telegram **13.4.6** · Android **6.0+**
 
-### Скачать и установить
-
-**[Скачать последнюю версию Ayuless](https://github.com/SU4G3/Ayuless/releases/latest)** · [APK 1.0.0](https://github.com/SU4G3/Ayuless/releases/download/v1.0.0/Ayuless-v1.0.0.apk)
-
-Текущий релиз — **Ayuless 1.0.0**. В настройках Android отображается базовая версия Telegram **13.2.1 (72919)**. Один APK включает arm64-v8a, armeabi-v7a, x86 и x86_64. ID приложения: `org.ayuless.messenger`; можно установить рядом с официальным Telegram.
-
-> **Переход с alpha/test APK:** в 1.0.0 используется новый личный ключ подписи. Перед удалением старой версии экспортируйте локальную базу Ayuless и сохранённые вложения. Секретные чаты при удалении приложения потеряются; облачные чаты доступны после входа. Обновление поверх старой подписи не установится. [Подпись и проверка APK](docs/RELEASE-SIGNING.md).
+Бесплатный клиент на основе официальных исходников Telegram. Работает без Google Play Services и Firebase. Настройки возможностей: **Настройки → Ayuless**.
 
 ### Возможности
 
-- **Режим призрака:** управление отправкой статуса «онлайн», прочтений, набора текста и просмотров историй; общие и отдельные профили аккаунтов.
-- **Анти-удаление и история правок:** локальное сохранение полученных сообщений, вложений и прошлых редакций. Неполученное содержимое восстановить нельзя.
-- **Отложенная отправка:** задержка сообщений, пересылок и ответов на истории; для секретных чатов — локальная задержка.
-- **Фильтры сообщений:** ключевые слова, регулярные выражения и скрытие заблокированных пользователей, включая превью и уведомления.
-- **Инструменты чата:** просмотр сохранённых сообщений, экспорт переписки в HTML/JSON, очистка и действие «Прочитать».
-- **UnifiedPush:** уведомления через ntfy и другие совместимые дистрибьюторы. Выбор: **Настройки → Ayuless → Уведомления**. Без дистрибьютора используется фоновое соединение.
-- **Оформление и карты:** эмодзи Noto со всеми сочетаниями тонов рук; MapLibre с обычной картой, спутником и гибридом.
-- **Локальная база:** экспорт, импорт и очистка; дополнительные настройки сохранения для секретных чатов, TTL и медиа «посмотреть один раз».
+| Раздел | Что умеет |
+| --- | --- |
+| Режим призрака | Скрытие прочтений, набора текста, статуса «онлайн» и просмотров историй. Исключения для пользователей, общие и отдельные профили аккаунтов. |
+| Статус прочтения | По желанию показывает в меню входящего личного сообщения, отправлена ли собеседнику твоя отметка прочтения. Есть явное действие «Прочитать». |
+| Сохранение сообщений | Анти-удаление, история правок и локальное сохранение полученных вложений. Экспорт и импорт локальной базы. |
+| Фильтры и отправка | Фильтры по словам и регулярным выражениям, скрытие заблокированных пользователей, тихая и отложенная отправка. |
+| Инструменты чата | Просмотр сохранённых сообщений и экспорт переписки в HTML/JSON. |
+| Уведомления | UnifiedPush через ntfy и другие совместимые дистрибьюторы; без дистрибьютора — фоновое соединение. |
+| Оформление | Эмодзи Noto, метки удаления Solar, альтернативные иконки без Premium, включая «Пиксель». Карты MapLibre. |
 
-Настройки находятся в **Настройки → Ayuless**. Анти-удаление, сохранение вложений, скрытие спонсорских сообщений и работа в фоне включены по умолчанию; остальные возможности настраиваются отдельно. Ранее сохранённые значения не сбрасываются при обновлении.
+### Установка и обновления
 
-### Открытость и состояние проекта
+- **[Скачать Ayuless 1.1.0](https://github.com/SU4G3/Ayuless/releases/download/v1.1.0/Ayuless-v1.1.0.apk)** — один APK для arm64-v8a, armeabi-v7a, x86 и x86_64.
+- **[Добавить в Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%257B%2522id%2522%253A%2522org.ayuless.messenger%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fgithub.com%252FSU4G3%252FAyuless%2522%252C%2522author%2522%253A%2522SU4G3%2522%252C%2522name%2522%253A%2522Ayuless%2522%252C%2522additionalSettings%2522%253A%2522%257B%255C%2522apkFilterRegEx%255C%2522%253A%255C%2522%255EAyuless-v%255B0-9%255D%252B%255C%255C%255C%255C.%255B0-9%255D%252B%255C%255C%255C%255C.%255B0-9%255D%252B%255C%255C%255C%255C.apk%2524%255C%2522%252C%255C%2522includePrereleases%255C%2522%253Afalse%252C%255C%2522noVersionDetection%255C%2522%253Atrue%257D%2522%257D)** — обновления из стабильных GitHub Releases. [Конфигурация импорта](distribution/obtainium.json).
+- Обновление поверх GitHub-версии 1.0.0 сохраняет данные: личный ключ подписи прежний. ID приложения — `org.ayuless.messenger`; устанавливается рядом с официальным Telegram.
+- APK из Actions и старые alpha/test-сборки имеют другую подпись. Перед их удалением экспортируйте локальную базу и вложения. При удалении приложения секретные чаты потеряются. [Подробнее о подписи](docs/RELEASE-SIGNING.md).
 
-Код — **GPL-3.0-or-later**. Нативные библиотеки, WidgetJS и QuickJS релиза 1.0.0 собираются из закреплённых исходников; эмодзи Noto и необходимые известные лицензии сохранены. Для работы требуется аккаунт и несвободные серверы Telegram. Аудит отдельных унаследованных ресурсов продолжается; не обещаем отсутствие любых бинарных данных или полную анонимность.
+В Android версия отображается как **13.4.6 (74219)** — это версия базы Telegram, а не номер релиза Ayuless. Obtainium настроен учитывать это различие. Для первой привязки установите релиз через Obtainium; последующие версии отслеживаются по тегам Ayuless.
 
-Полная сборка и проверки APK прошли, владелец подтвердил работу на телефоне. Это не исчерпывающая проверка всех функций. Две чистые APK-сборки на воспроизводимость не сравнивались.
+### Приватность и ограничения
 
-**В официальном каталоге F-Droid приложения пока нет.** Первая заявка закрыта: требуется история сопровождения проекта и соблюдение шаблона MR. Релизы распространяются через GitHub. [Статус F-Droid и FAQ](docs/FAQ.md#f-droid).
+Режим призрака управляет тем, что видно другим пользователям. Он не скрывает от серверов Telegram подключение и авторизацию. SIM-диагностика активности отключена; автоматические обращения к Google DNS и Google Maps убраны. Веб-страницы и используемые картографические провайдеры могут обращаться к своим серверам. [Аудит сетевых запросов](docs/PRIVACY-NETWORK.md).
 
-[Что нового](docs/CHANGELOG.md) · [Планы](docs/ROADMAP.md) · [Исходники 1.0.0](https://github.com/SU4G3/Ayuless/tree/v1.0.0) · [Отчёт о сборке](https://github.com/SU4G3/Ayuless/blob/v1.0.0/docs/fdroid/VALIDATION-2026-11-17.md)
+Анти-удаление сохраняет полученное содержимое: сообщения и файлы, которые клиент не успел получить, восстановить нельзя. Клиент использует аккаунт и серверы Telegram; Ayuless не связан с Telegram, AyuGram или Radolyn Labs.
+
+Официального релиза в каталоге F-Droid пока нет. Актуальные APK публикуются здесь, в GitHub Releases. [FAQ и статус каталогов](docs/FAQ.md#f-droid).
 
 ## English
 
-Ayuless is a free, open-source Telegram client for Android 6.0 and newer. It is based on official Telegram sources, with some feature ideas inspired by AyuGram. It is not affiliated with Telegram, AyuGram or Radolyn Labs.
+**Ayuless 1.1.0** · Telegram **13.4.6** · Android **6.0+**
 
-### Download and install
-
-**[Download the latest Ayuless APK](https://github.com/SU4G3/Ayuless/releases/latest)** · [APK 1.0.0](https://github.com/SU4G3/Ayuless/releases/download/v1.0.0/Ayuless-v1.0.0.apk)
-
-Current release: **Ayuless 1.0.0**. Android displays Telegram base version **13.2.1 (72919)**. The universal APK includes arm64-v8a, armeabi-v7a, x86 and x86_64. Application ID: `org.ayuless.messenger`; it can coexist with official Telegram.
-
-> **Upgrading from alpha/test APKs:** 1.0.0 uses a new private signing key. Export your local Ayuless database and saved attachments before uninstalling the old version. Secret chats are lost on uninstall; cloud chats remain available after signing in. The new APK cannot update the old signature in place. [Signing and APK verification](docs/RELEASE-SIGNING.md).
+A free client based on the official Telegram sources. Works without Google Play Services or Firebase. Find its features under **Settings → Ayuless**.
 
 ### Features
 
-- **Ghost mode:** control online status, read receipts, typing and story views, with global and per-account profiles.
-- **Anti-delete and edit history:** locally retain received messages, attachments and previous edits. Content never received by the device cannot be recovered.
-- **Delayed send:** delay messages, forwards and story replies; secret chats use a local delay.
-- **Message filters:** keywords, regular expressions and blocked-user filtering, including chat previews and notifications.
-- **Chat tools:** retained-message browser, HTML/JSON chat export, cleanup and a mark-as-read action.
-- **UnifiedPush:** notifications through ntfy and other compatible distributors. Choose one in **Settings → Ayuless → Notifications**. Without a distributor, the app uses a background connection.
-- **Customization and maps:** Noto emoji with all handshake skin-tone combinations; MapLibre maps with satellite and hybrid views.
-- **Local database:** export, import and cleanup, plus optional retention settings for secret chats, TTL and view-once media.
+| Area | What it offers |
+| --- | --- |
+| Ghost mode | Hide read receipts, typing, online status and story views. User exceptions, shared profiles and separate account profiles. |
+| Receipt status | Optional incoming private-message menu hint showing whether your read receipt was sent. An explicit “Mark as read” action is also available. |
+| Message retention | Anti-delete, edit history and local storage of received attachments. Export and import the local database. |
+| Filters and sending | Keyword and regular-expression filters, hiding blocked users, silent and delayed sending. |
+| Chat tools | Browse retained messages and export chats to HTML/JSON. |
+| Notifications | UnifiedPush through ntfy and compatible distributors; a background connection is used without a distributor. |
+| Customization | Noto emoji, Solar deletion markers and alternative launcher icons without Premium, including Pixel. MapLibre maps. |
 
-Controls live in **Settings → Ayuless**. Anti-delete, saved attachments, sponsored-message hiding and background work default on; other features are configured separately. Existing saved choices are preserved across updates.
+### Install and update
 
-### Open source and project status
+- **[Download Ayuless 1.1.0](https://github.com/SU4G3/Ayuless/releases/download/v1.1.0/Ayuless-v1.1.0.apk)** — one APK for arm64-v8a, armeabi-v7a, x86 and x86_64.
+- **[Add to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%257B%2522id%2522%253A%2522org.ayuless.messenger%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fgithub.com%252FSU4G3%252FAyuless%2522%252C%2522author%2522%253A%2522SU4G3%2522%252C%2522name%2522%253A%2522Ayuless%2522%252C%2522additionalSettings%2522%253A%2522%257B%255C%2522apkFilterRegEx%255C%2522%253A%255C%2522%255EAyuless-v%255B0-9%255D%252B%255C%255C%255C%255C.%255B0-9%255D%252B%255C%255C%255C%255C.%255B0-9%255D%252B%255C%255C%255C%255C.apk%2524%255C%2522%252C%255C%2522includePrereleases%255C%2522%253Afalse%252C%255C%2522noVersionDetection%255C%2522%253Atrue%257D%2522%257D)** — updates from stable GitHub Releases. [Import configuration](distribution/obtainium.json).
+- Updates over GitHub version 1.0.0 preserve data: the personal signing key is unchanged. Package ID: `org.ayuless.messenger`; it can coexist with official Telegram.
+- Actions artifacts and older alpha/test builds use a different key. Export your local database and attachments before uninstalling them. Uninstalling removes secret chats. [Signing details](docs/RELEASE-SIGNING.md).
 
-Code is **GPL-3.0-or-later**. The 1.0.0 release builds native libraries, WidgetJS and QuickJS from pinned sources and retains Noto artwork and known licence notices. A Telegram account and Telegram's proprietary service are required. Individual inherited-resource provenance remains under review; we do not claim the absence of all binary data or full anonymity.
+Android displays **13.4.6 (74219)**, the Telegram base version rather than the Ayuless release number. The Obtainium configuration accounts for this difference. Install a release through Obtainium to establish tracking; subsequent updates follow Ayuless release tags.
 
-The full build and APK checks pass, and the owner reported the APK works on a phone. This is not exhaustive feature testing. Two clean final APK builds have not been compared for reproducibility.
+### Privacy and limits
 
-**Ayuless is not in the official F-Droid catalog.** The first request was closed over the project's maintenance history and MR template requirements. Releases are distributed through GitHub. [F-Droid status and FAQ](docs/FAQ.md#f-droid).
+Ghost mode controls information visible to other users. It does not hide your connection or authorization from Telegram's servers. SIM activity diagnostics are disabled; automatic Google DNS and Google Maps requests are removed. Web pages and map providers can contact their own servers. [Network audit](docs/PRIVACY-NETWORK.md).
 
-[Changelog](docs/CHANGELOG.md) · [Roadmap](docs/ROADMAP.md) · [1.0.0 source](https://github.com/SU4G3/Ayuless/tree/v1.0.0) · [Build report](https://github.com/SU4G3/Ayuless/blob/v1.0.0/docs/fdroid/VALIDATION-2026-11-17.md)
+Anti-delete retains content the client has received: messages and files never received cannot be recovered. The client relies on a Telegram account and Telegram's servers. Ayuless is not affiliated with Telegram, AyuGram or Radolyn Labs.
 
-## Build from source / Сборка из исходников
+There is no official F-Droid catalog release yet. Current APKs are published in GitHub Releases. [FAQ and catalog status](docs/FAQ.md#f-droid).
 
-To build the published release rather than the development branch, check out its tag:
+## Verify / Проверка
+
+Download `SHA256SUMS.txt` beside the APK and run / Скачайте `SHA256SUMS.txt` рядом с APK и выполните:
 
 ```sh
-git clone --branch v1.0.0 --depth 1 --recursive --shallow-submodules https://github.com/SU4G3/Ayuless.git
-cd Ayuless
+sha256sum -c SHA256SUMS.txt
 ```
 
-The validated environment uses JDK 21, Android SDK 36, NDK 27.2.12479018 and SDK CMake 3.22.1. Native build tools and pinned Rust/Node inputs are described in the [release's native-build guide](https://github.com/SU4G3/Ayuless/blob/v1.0.0/docs/NATIVE.md); the complete [F-Droid recipe](https://github.com/SU4G3/Ayuless/blob/v1.0.0/docs/fdroid/org.ayuless.messenger.yml) records provisioning and source-build steps.
+Release certificate SHA-256 / SHA-256 сертификата:
 
-Build output: `TMessagesProj_App/build/outputs/apk/afat/release/app.apk`. Local Gradle test signing is separate from the private public-release key; see [release signing](docs/RELEASE-SIGNING.md). Never publish the private key or session data.
+```text
+16be2baa6910eac6c4b75aa6a2c2a29b38c1f82204e2ce7d8e55ba00971a628c
+```
 
-## Contributing and credits / Участие и благодарности
+Each release includes `UPSTREAM.md` with the exact Telegram base commit. [Public certificate and signing guide](docs/RELEASE-SIGNING.md).
 
-[Contribution rules](CONTRIBUTING.md) · [Translations / Переводы](docs/TRANSLATING.md) · [Bug reports](https://github.com/SU4G3/Ayuless/issues) · [Security reports](SECURITY.md)
+## Build / Сборка
 
-[Development and GitHub Actions / Разработка и проверки](docs/DEVELOPMENT.md)
+```sh
+git clone --branch v1.1.0 --depth 1 --recursive --shallow-submodules https://github.com/SU4G3/Ayuless.git
+cd Ayuless
+# Prepare API_KEYS, SDK/NDK, native sources and toolchains as described below.
+Tools/native/build-prebuilts.sh
+./gradlew :TMessagesProj_App:assembleAfatRelease
+```
 
-[Ghost exceptions and receipt hints / Исключения призрака и статус прочтения](docs/GHOST-MODE.md) — next release / следующий релиз.
+JDK 21, Android SDK 36, NDK 27.2.12479018. [Native build guide](docs/NATIVE.md) · [Development and CI](docs/DEVELOPMENT.md) · [Exact upstream base](distribution/telegram-upstream.json).
 
-Help translate Ayuless on [Crowdin](https://crowdin.com/project/ayuless). Помочь с переводом Ayuless можно на [Crowdin](https://crowdin.com/project/ayuless).
+Output: `TMessagesProj_App/build/outputs/apk/afat/release/app.apk`. Local/CI test signing differs from the private release key. Native libraries and WidgetJS are built from pinned sources; clean-build reproducibility has not been independently established.
 
-Thanks to [Telegram](https://github.com/DrKLO/Telegram) for the upstream client, [AyuGram / Radolyn Labs](https://github.com/AyuGram) for feature inspiration, and [exteraless](https://github.com/exteraless) for the name idea. AyuGram-derived implementation code was removed and independently reimplemented from a written specification; earlier Git history still contains that port. [Clean-room notes](docs/CLEANROOM-REMOVED.md).
+## Contribute / Участие
 
-Ayuless: [GPL-3.0-or-later](LICENSE). Telegram upstream: [GPL-2.0-or-later](LICENSE.GPL-2.0). Solar icons by 480 Design and R4IN80W: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Credits](docs/CREDITS.md) · [Release resource audit](https://github.com/SU4G3/Ayuless/blob/v1.0.0/docs/LICENSE-AUDIT.md).
+[Contribution guide](CONTRIBUTING.md) · [Crowdin translations](https://crowdin.com/project/ayuless) · [Translation guide](docs/TRANSLATING.md) · [Bug reports](https://github.com/SU4G3/Ayuless/issues/new?template=bug_report.yml) · [Private security reports](SECURITY.md) · [README and release format](docs/RELEASE-FORMAT.md)
 
-## Obtainium
+## Credits and license / Благодарности и лицензия
 
-[Add Ayuless to Obtainium / Добавить Ayuless в Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium%3A%2F%2Fapp%2F%257B%2522id%2522%253A%2522org.ayuless.messenger%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fgithub.com%252FSU4G3%252FAyuless%2522%252C%2522author%2522%253A%2522SU4G3%2522%252C%2522name%2522%253A%2522Ayuless%2522%252C%2522additionalSettings%2522%253A%2522%257B%255C%2522apkFilterRegEx%255C%2522%253A%255C%2522%255EAyuless-v%255B0-9%255D%252B%255C%255C%255C%255C.%255B0-9%255D%252B%255C%255C%255C%255C.%255B0-9%255D%252B%255C%255C%255C%255C.apk%2524%255C%2522%252C%255C%2522includePrereleases%255C%2522%253Afalse%252C%255C%2522noVersionDetection%255C%2522%253Atrue%257D%2522%257D)
+Thanks to [Telegram](https://github.com/TelegramMessenger/Telegram-Android) for the upstream client, [AyuGram / Radolyn Labs](https://github.com/AyuGram) for feature inspiration, and [exteraless](https://github.com/exteraless) for the name idea. AyuGram-derived implementation code was removed and independently reimplemented from a written specification; historical Git commits still contain the former port. [Clean-room notes](docs/CLEANROOM-REMOVED.md).
 
-EN: Install [Obtainium](https://github.com/ImranR98/Obtainium/releases/latest), then use the link above. The [import configuration](distribution/obtainium.json) tracks stable public GitHub releases and the universal Ayuless APK. Release tags use the Ayuless version while Android currently reports the Telegram base version, so installed-version reconciliation is disabled. After the first installation through Obtainium it tracks subsequent release tags. Android still requires a higher APK version code and the same signing certificate.
-
-RU: Установите [Obtainium](https://github.com/ImranR98/Obtainium/releases/latest) и нажмите ссылку выше. [Конфигурация](distribution/obtainium.json) отслеживает стабильные публичные релизы и универсальный APK. Версия релиза Ayuless отличается от версии базы Telegram внутри APK, поэтому сверка этих строк отключена. После первой установки через Obtainium обновления отслеживаются по тегам релизов. Android по-прежнему проверяет увеличение кода версии и совпадение подписи.
-
-Release integrity / Проверка релиза: `sha256sum -c SHA256SUMS.txt` in the directory containing the APK and the checksum file. Each release records its exact Telegram base commit.
-
-Development branch: Telegram **13.4.6** ([exact source](distribution/telegram-upstream.json)). The published Ayuless 1.0.0 APK still uses Telegram 13.2.1.
-
-[Network and activity audit / Аудит сетевых запросов и активности](docs/PRIVACY-NETWORK.md).
+Ayuless: [GPL-3.0-or-later](LICENSE). Telegram upstream: [GPL-2.0-or-later](LICENSE.GPL-2.0). Solar icons by 480 Design and R4IN80W: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Full credits](docs/CREDITS.md) · [Resource audit](docs/LICENSE-AUDIT.md).
